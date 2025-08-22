@@ -1,0 +1,197 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAJ — Ponches y Postres Artesanales</title>
+  <meta name="description" content="Ponches, postres y bandejas artesanales. Pide fácil por WhatsApp." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="brand" href="#" aria-label="Inicio">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="brand-name">MAJ</span>
+      </a>
+      <nav class="nav">
+        <a href="#productos">Productos</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Ponches y postres artesanales</h1>
+        <p class="lead">Hechos a mano, listos para tu ocasión especial. Compra sin estrés y pide por WhatsApp.</p>
+        <div class="actions">
+          <a class="btn primary" href="#productos">Ver productos</a>
+          <a class="btn outline" id="btnChat">Chatear</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <main id="productos" class="section">
+    <div class="container">
+      <div class="row between center gap">
+        <h2 class="h2">Productos</h2>
+        <p class="muted small">Actualiza stock y fotos sin programar (panel integrado).</p>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters row wrap gap" role="tablist" aria-label="Filtrar por categoría">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">Todo</button>
+        <button class="chip" data-filter="Ponches" role="tab">Ponches</button>
+        <button class="chip" data-filter="Postres" role="tab">Postres</button>
+        <button class="chip" data-filter="Bandejas" role="tab">Bandejas</button>
+        <div class="spacer"></div>
+        <label class="search">
+          <span class="visually-hidden">Buscar</span>
+          <input id="searchInput" type="search" placeholder="Buscar…">
+        </label>
+      </div>
+
+      <!-- Grid -->
+      <div id="grid" class="grid"></div>
+    </div>
+  </main>
+
+  <!-- Cómo pedir -->
+  <section id="como-pedir" class="section soft">
+    <div class="container steps">
+      <article class="card">
+        <div class="icon"></div>
+        <h3>Elige</h3>
+        <p class="muted">Explora el catálogo y selecciona tus favoritos.</p>
+      </article>
+      <article class="card">
+        <div class="icon"></div>
+        <h3>Escríbenos</h3>
+        <p class="muted">Pulsa “Pedir por WhatsApp” para enviarnos el pedido.</p>
+      </article>
+      <article class="card">
+        <div class="icon"></div>
+        <h3>Recibe</h3>
+        <p class="muted">Coordinamos entrega o recogida. ¡Listo!</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container faq">
+      <h2 class="h2">Preguntas frecuentes</h2>
+      <details class="card">
+        <summary>¿Hacen entregas?</summary>
+        <p>Sí, en Santo Domingo. El costo depende de la zona.</p>
+      </details>
+      <details class="card">
+        <summary>¿Formas de pago?</summary>
+        <p>Efectivo o transferencia. Próximamente tarjeta.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto" class="footer">
+    <div class="container foot-grid">
+      <div>
+        <h3>MAJ</h3>
+        <p class="muted small">Ponches y postres artesanales en Santo Domingo.</p>
+      </div>
+      <ul class="list small">
+        <li><strong>WhatsApp:</strong> <span id="footWa">—</span></li>
+        <li><strong>Instagram:</strong> <a id="footIg" href="#" target="_blank" rel="noopener">—</a></li>
+        <li><strong>Horario:</strong> Lun–Sáb 9:00–19:00</li>
+      </ul>
+      <div class="right small">
+        <button id="btnAdmin" class="btn tiny ghost" hidden>Admin</button>
+        <p class="muted tiny">© <span id="year"></span> MAJ</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Modal -->
+  <dialog id="adminModal" class="modal">
+    <form method="dialog" class="modal-card">
+      <header class="row between center">
+        <h3>Panel — Catálogo y Ajustes</h3>
+        <button class="btn tiny ghost" value="cancel" aria-label="Cerrar">✕</button>
+      </header>
+
+      <section class="modal-body">
+        <!-- Ajustes -->
+        <fieldset class="field">
+          <legend>Ajustes generales</legend>
+          <label class="row col">
+            <span>Número de WhatsApp (con país)</span>
+            <input id="waNumber" type="tel" placeholder="+1 809 000 0000" />
+          </label>
+          <label class="row col">
+            <span>Instagram (URL)</span>
+            <input id="igUrl" type="url" placeholder="https://instagram.com/maj" />
+          </label>
+          <div class="row gap">
+            <button id="btnSaveSettings" type="button" class="btn primary">Guardar ajustes</button>
+            <button id="btnSeed" type="button" class="btn outline">Cargar demo</button>
+          </div>
+        </fieldset>
+
+        <!-- Productos -->
+        <fieldset class="field">
+          <legend>Productos</legend>
+          <div id="adminList" class="table"></div>
+
+          <details class="addBox">
+            <summary class="btn outline">Agregar producto</summary>
+            <div class="formGrid">
+              <label>Nombre<input id="pTitle" type="text"></label>
+              <label>Categoría
+                <select id="pCat">
+                  <option>Ponches</option>
+                  <option>Postres</option>
+                  <option>Bandejas</option>
+                </select>
+              </label>
+              <label>Precio (USD)<input id="pPrice" type="number" step="0.01" min="0"></label>
+              <label>Descripción corta<textarea id="pShort" rows="2" maxlength="140"></textarea></label>
+              <label>Imagen (URL)<input id="pImage" type="url" placeholder="https://…/foto.webp"></label>
+              <label class="row gap center">
+                <input id="pAvail" type="checkbox" checked> Disponible
+              </label>
+              <label class="row gap center">
+                <input id="pFeat" type="checkbox"> Destacado
+              </label>
+              <div class="row gap">
+                <button id="btnAdd" type="button" class="btn primary">Agregar</button>
+                <button id="btnClearForm" type="button" class="btn ghost">Limpiar</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="row gap wrap">
+            <button id="btnExport" type="button" class="btn outline">Exportar JSON</button>
+            <label class="btn outline file">
+              Importar JSON
+              <input id="fileImport" type="file" accept="application/json" hidden>
+            </label>
+            <button id="btnReset" type="button" class="btn ghost">Reiniciar catálogo</button>
+          </div>
+        </fieldset>
+      </section>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
